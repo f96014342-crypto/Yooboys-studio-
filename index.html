@@ -1,17 +1,15 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090713">
-  <meta name="description" content="YOOBOYS STUDIO - Gaming Mods, Cars, Graphics, Skins and More.">
+  <meta name="description" content="YOOBOYS STUDIO - Next-Gen Gaming Mod Hub, Cars, Graphics, Skins and More.">
 
-  <title>YOOBOYS STUDIO | Gaming Mods</title>
+  <title>YOOBOYS STUDIO | Gaming Mod Hub</title>
 
   <link rel="stylesheet" href="style.css">
-  <script src="database.js" defer></script>
-  <script src="app.js" defer></script>
+  <script type="module" src="script.js"></script>
 </head>
 
 <body>
@@ -21,20 +19,36 @@
 
   <nav>
     <a href="#home">Home</a>
-    <a href="#games">Games</a>
+    <a href="#collection">Games</a>
     <a href="#mods">Mods</a>
+    <a href="#about">About</a>
   </nav>
 </header>
 
 <main>
 
 <section class="hero" id="home">
-  <div class="hero-content">
-    <span class="tag">WELCOME TO YOOBOYS STUDIO</span>
-    <h1>YOUR GAMING<br><span>MOD WORLD</span></h1>
-    <p>Discover Games, Cars, Graphics, Skins & More.</p>
-    <a href="#games" class="primary-btn">EXPLORE GAMES</a>
+  <div class="hero-badge" aria-hidden="true">⚡</div>
+  <h1 class="hub-title">YOOBOYS STUDIO</h1>
+  <p class="hub-subtitle">Next-Gen Gaming Mod Hub</p>
+
+  <div class="search-toolbar">
+    <input
+      id="searchInput"
+      class="search"
+      type="search"
+      placeholder="Search games, mods, features, or categories..."
+      aria-label="Search games or mods"
+    >
+
+    <select id="platformFilter" class="platform-select" aria-label="Filter by platform">
+      <option value="All">All Platforms</option>
+      <option value="Android">Android</option>
+      <option value="PC">PC</option>
+    </select>
   </div>
+
+  <div class="filters" id="filters"></div>
 </section>
 
 <section class="stats">
@@ -43,8 +57,7 @@
   <div><strong>FREE</strong><span>Community</span></div>
 </section>
 
-<section class="section" id="games">
-
+<section class="section" id="collection">
   <div class="section-heading">
     <div>
       <span class="tag">EXPLORE COLLECTION</span>
@@ -52,49 +65,22 @@
     </div>
   </div>
 
-  <input
-    id="search"
-    class="search"
-    type="search"
-    placeholder="🔍 Search games or mods..."
-  >
-
-  <div class="filters" id="filters">
-    <button class="active" data-category="All">All</button>
-    <button data-category="Open World">Open World</button>
-    <button data-category="Action">Action</button>
-    <button data-category="Racing">Racing</button>
-    <button data-category="Survival">Survival</button>
-  </div>
-
-  <div id="gameGrid" class="game-grid"></div>
-
-  <p id="noGames" class="empty" hidden>No results found.</p>
-
+  <div id="gameGrid" class="mod-list-grid"></div>
 </section>
 
 <section class="section mods-section" id="mods">
   <span class="tag">LATEST COLLECTION</span>
   <h2>🔥 LATEST MODS</h2>
 
-  <div class="filters" id="modFilters">
-    <button class="active" data-category="All">All Mods</button>
-    <button data-category="Cars">Cars</button>
-    <button data-category="Graphics">Graphics</button>
-    <button data-category="Skins">Skins</button>
-    <button data-category="Maps">Maps</button>
-  </div>
-
-  <div id="modGrid" class="game-grid"></div>
-  <p id="noMods" class="empty" hidden>No mods found.</p>
+  <div id="modGrid" class="mod-list-grid"></div>
 </section>
 
-<section class="about">
+<section class="about" id="about">
   <h2>ABOUT YOOBOYS STUDIO</h2>
   <p>
     An independent gaming mod community.
-    Explore new modifications and discover more
-    gaming experiences.
+    Explore new modifications, check system requirements,
+    and discover more gaming experiences.
   </p>
 </section>
 
@@ -107,14 +93,14 @@
   <p>© 2026 YOOBOYS STUDIO</p>
 </footer>
 
-<!-- Game and Mod details popup -->
-<div id="modal" class="modal" hidden>
+<!-- Game and Mod details modal -->
+<div id="gameModal" class="modal" hidden>
   <div class="modal-box">
-    <button id="closeModal" class="close-btn">✕</button>
+    <button type="button" data-close-modal class="close-btn" aria-label="Close modal">✕</button>
     <div id="modalContent"></div>
   </div>
 </div>
 
 </body>
   </html>
-    
+  
