@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YOOBOYS STUDIO | Gaming Mods</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080914;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 20px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #101124;
+  border-bottom: 1px solid #713cff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 900;
+  color: #b46cff;
+  text-shadow: 0 0 15px #8b38ff;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 8px;
+  font-size: 13px;
+}
+
+.hero {
+  padding: 85px 20px;
+  text-align: center;
+  background:
+  radial-gradient(circle at 50% 40%, #493078, #101124 65%);
+  min-height: 330px;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 7vw, 65px);
+  color: white;
+  text-shadow: 0 5px 0 #5923a3, 0 0 25px #a34dff;
+}
+
+.hero p {
+  margin: 20px 0;
+  color: #ccc;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 25px;
+  background: linear-gradient(45deg,#6b24ff,#c14cff);
+  border-radius: 10px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 5px 20px #762cff80;
+}
+
+section {
+  padding: 30px 5%;
+}
+
+.section-title {
+  color: #bd83ff;
+  margin-bottom: 22px;
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(135px,1fr));
+  gap: 18px;
+}
+
+.game {
+  min-height: 140px;
+  padding: 18px 10px;
+  text-align: center;
+  border: 1px solid #6944b5;
+  border-radius: 15px;
+  background: linear-gradient(145deg,#24213f,#101124);
+  box-shadow: 0 8px 18px #000;
+  transition: .3s;
+  cursor: pointer;
+}
+
+.game:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 10px 25px #873cff80;
+}
+
+.game span {
+  font-size: 40px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.game h3 {
+  font-size: 14px;
+}
+
+.mods {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 20px;
+}
+
+.mod {
+  padding: 20px;
+  background: linear-gradient(145deg,#25203c,#101124);
+  border: 1px solid #513c87;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px #000;
+}
+
+.mod .picture {
+  font-size: 55px;
+  text-align: center;
+  padding: 20px;
+}
+
+.mod h3 {
+  color: #c18aff;
+  margin-bottom: 10px;
+}
+
+.mod p {
+  color: #aaa;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.download {
+  display: inline-block;
+  background: #792cff;
+  color: white;
+  padding: 10px 17px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 22px;
+  border-radius: 9px;
+  border: 1px solid #7546ca;
+  background: #17172b;
+  color: white;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  background: #111122;
+  color: #aaa;
+  border-top: 1px solid #743cff;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">YOOBOYS STUDIO</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#games">Games</a>
+    <a href="#mods">Mods</a>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <h1>YOOBOYS STUDIO</h1>
+  <p>ENTER THE WORLD OF GAMING MODS</p>
+  <p>Discover Cars, Graphics, Skins & More.</p>
+  <a href="#games" class="btn">EXPLORE GAMES</a>
+</div>
+
+<section id="games">
+  <h2 class="section-title">🎮 GAME COLLECTION</h2>
+  <div class="games">
+    <div class="game"><span>🚗</span><h3>GTA San Andreas</h3></div>
+    <div class="game"><span>🌴</span><h3>GTA Vice City</h3></div>
+    <div class="game"><span>🏙️</span><h3>GTA III</h3></div>
+    <div class="game"><span>🚘</span><h3>GTA V</h3></div>
+    <div class="game"><span>⛏️</span><h3>Minecraft</h3></div>
+    <div class="game"><span>🎮</span><h3>Other Games</h3></div>
+  </div>
+</section>
+
+<section id="mods">
+  <h2 class="section-title">🔥 LATEST MODS</h2>
+  <input id="search" placeholder="Search your favorite mods...">
+
+  <div class="mods">
+    <div class="mod">
+      <div class="picture">🏎️</div>
+      <h3>Car Mods</h3>
+      <p>Custom vehicles and car packs.</p>
+      <span class="download">Coming Soon</span>
+    </div>
+
+    <div class="mod">
+      <div class="picture">🌆</div>
+      <h3>Graphics Mods</h3>
+      <p>Beautiful environments and textures.</p>
+      <span class="download">Coming Soon</span>
+    </div>
+
+    <div class="mod">
+      <div class="picture">👕</div>
+      <h3>Skin Mods</h3>
+      <p>Custom characters and outfits.</p>
+      <span class="download">Coming Soon</span>
+    </div>
+
+    <div class="mod">
+      <div class="picture">🗺️</div>
+      <h3>Map Mods</h3>
+      <p>Explore new custom locations.</p>
+      <span class="download">Coming Soon</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h3>YOOBOYS STUDIO</h3>
+  <p>Gaming Mods • Community • Downloads</p>
+  <p>Independent fan project. Not affiliated with game publishers.</p>
+  <p>© 2026 YOOBOYS STUDIO</p>
+</footer>
+
+<script>
+const search = document.getElementById("search");
+
+search.addEventListener("input", function() {
+  const value = this.value.toLowerCase();
+
+  document.querySelectorAll(".mod").forEach(mod => {
+    mod.style.display =
+      mod.innerText.toLowerCase().includes(value)
+      ? "block" : "none";
+  });
+});
+</script>
+
+</body>
+  </html>
+  
