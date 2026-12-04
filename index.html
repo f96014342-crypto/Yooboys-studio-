@@ -14,166 +14,265 @@
 }
 
 body {
-  background: #080914;
+  background: #080713;
   color: white;
   font-family: Arial, sans-serif;
 }
 
 header {
-  padding: 20px 5%;
+  background: #100d20;
+  border-bottom: 2px solid #963cff;
+  padding: 22px 5%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: #101124;
-  border-bottom: 1px solid #713cff;
-  position: sticky;
-  top: 0;
-  z-index: 10;
+  flex-wrap: wrap;
+  gap: 15px;
 }
 
 .logo {
-  font-size: 24px;
-  font-weight: 900;
-  color: #b46cff;
-  text-shadow: 0 0 15px #8b38ff;
+  font-size: 25px;
+  font-weight: bold;
+  color: #c47aff;
+  text-shadow: 0 0 15px #a000ff;
 }
 
 nav a {
   color: white;
   text-decoration: none;
-  margin: 8px;
-  font-size: 13px;
+  margin-left: 18px;
+}
+
+nav a:hover {
+  color: #c47aff;
 }
 
 .hero {
-  padding: 85px 20px;
   text-align: center;
+  padding: 85px 15px;
   background:
-  radial-gradient(circle at 50% 40%, #493078, #101124 65%);
-  min-height: 330px;
+    radial-gradient(ellipse, #402064 0%, #171027 40%, #080713 75%);
 }
 
 .hero h1 {
-  font-size: clamp(32px, 7vw, 65px);
+  font-size: clamp(35px, 7vw, 65px);
   color: white;
-  text-shadow: 0 5px 0 #5923a3, 0 0 25px #a34dff;
+  text-shadow: 0 0 25px #a020ff;
+  margin-bottom: 20px;
 }
 
 .hero p {
-  margin: 20px 0;
-  color: #ccc;
+  color: #c5bdd2;
+  margin: 15px;
+  line-height: 1.7;
 }
 
-.btn {
+.explore {
   display: inline-block;
-  padding: 14px 25px;
-  background: linear-gradient(45deg,#6b24ff,#c14cff);
-  border-radius: 10px;
+  background: linear-gradient(90deg,#741cff,#bd36ff);
+  padding: 17px 35px;
+  border-radius: 15px;
   color: white;
   text-decoration: none;
+  margin-top: 20px;
   font-weight: bold;
-  box-shadow: 0 5px 20px #762cff80;
+  box-shadow: 0 0 25px #8c20ff;
 }
 
-section {
-  padding: 30px 5%;
+.section {
+  padding: 55px 5%;
 }
 
-.section-title {
-  color: #bd83ff;
-  margin-bottom: 22px;
+.section h2 {
+  color: #c47aff;
+  font-size: 30px;
+  margin-bottom: 25px;
 }
 
-.games {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(135px,1fr));
-  gap: 18px;
+.search-box {
+  width: 100%;
+  max-width: 600px;
+  display: block;
+  margin: 0 auto 25px;
+  padding: 16px;
+  border: 1px solid #a34aff;
+  border-radius: 12px;
+  background: #171326;
+  color: white;
+  font-size: 16px;
+  outline: none;
 }
 
-.game {
-  min-height: 140px;
-  padding: 18px 10px;
-  text-align: center;
-  border: 1px solid #6944b5;
-  border-radius: 15px;
-  background: linear-gradient(145deg,#24213f,#101124);
-  box-shadow: 0 8px 18px #000;
-  transition: .3s;
+.filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.filters button {
+  background: #201633;
+  color: white;
+  border: 1px solid #8d42c9;
+  padding: 11px 19px;
+  border-radius: 20px;
   cursor: pointer;
 }
 
-.game:hover {
-  transform: translateY(-8px) scale(1.03);
-  box-shadow: 0 10px 25px #873cff80;
+.filters button.active,
+.filters button:hover {
+  background: #922cff;
 }
 
-.game span {
-  font-size: 40px;
-  display: block;
-  margin-bottom: 12px;
-}
-
-.game h3 {
-  font-size: 14px;
-}
-
-.mods {
+.game-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
-  gap: 20px;
+  gap: 22px;
 }
 
-.mod {
-  padding: 20px;
-  background: linear-gradient(145deg,#25203c,#101124);
-  border: 1px solid #513c87;
-  border-radius: 15px;
-  box-shadow: 0 8px 20px #000;
+.game-card {
+  background: linear-gradient(145deg,#241b3d,#111020);
+  border: 1px solid #8044bd;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: .3s;
+  box-shadow: 0 5px 20px #0008;
 }
 
-.mod .picture {
-  font-size: 55px;
-  text-align: center;
-  padding: 20px;
+.game-card:hover {
+  transform: translateY(-9px) scale(1.025);
+  box-shadow: 0 0 25px #952cff88;
+  border-color: #c47aff;
 }
 
-.mod h3 {
-  color: #c18aff;
-  margin-bottom: 10px;
+.cover {
+  height: 155px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background: var(--cover);
+  position: relative;
+  overflow: hidden;
 }
 
-.mod p {
-  color: #aaa;
+.cover::before {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border: 2px solid #ffffff35;
+  border-radius: 50%;
+  box-shadow: 0 0 35px #ffffff33;
+}
+
+.cover .symbol {
+  font-size: 58px;
+  z-index: 1;
+  filter: drop-shadow(0 5px 8px #0009);
+}
+
+.cover small {
+  z-index: 1;
+  margin-top: 8px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 8px black;
+}
+
+.game-info {
+  padding: 17px;
+}
+
+.game-info h3 {
+  margin-bottom: 9px;
+  font-size: 18px;
+}
+
+.game-info p {
+  color: #aaa2ba;
   font-size: 13px;
   margin-bottom: 15px;
 }
 
-.download {
-  display: inline-block;
-  background: #792cff;
+.game-info button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(90deg,#7725db,#a82bff);
   color: white;
-  padding: 10px 17px;
-  border-radius: 7px;
-  text-decoration: none;
-  font-size: 13px;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: bold;
 }
 
-input {
-  width: 100%;
-  padding: 14px;
-  margin-bottom: 22px;
-  border-radius: 9px;
-  border: 1px solid #7546ca;
-  background: #17172b;
-  color: white;
+.game-info button:hover {
+  box-shadow: 0 0 15px #a020ff;
+}
+
+.empty {
+  display: none;
+  text-align: center;
+  color: #c5bdd2;
+  padding: 30px;
+}
+
+.mods {
+  background: #100d20;
+  text-align: center;
+  padding: 55px 20px;
+}
+
+.mods p {
+  color: #aaa2ba;
+  line-height: 1.8;
+  margin: 15px auto;
+  max-width: 600px;
 }
 
 footer {
   text-align: center;
-  padding: 30px;
-  background: #111122;
+  padding: 30px 15px;
   color: #aaa;
   border-top: 1px solid #743cff;
+  line-height: 2;
+  background: #080713;
+}
+
+@media(max-width:600px) {
+  header {
+    justify-content: center;
+  }
+
+  nav a {
+    margin: 8px;
+  }
+
+  .section {
+    padding: 40px 4%;
+  }
+
+  .game-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+  }
+
+  .cover {
+    height: 120px;
+  }
+
+  .cover .symbol {
+    font-size: 43px;
+  }
+
+  .game-info {
+    padding: 12px;
+  }
+
+  .game-info h3 {
+    font-size: 15px;
+  }
 }
 </style>
 </head>
@@ -182,6 +281,7 @@ footer {
 
 <header>
   <div class="logo">YOOBOYS STUDIO</div>
+
   <nav>
     <a href="#home">Home</a>
     <a href="#games">Games</a>
@@ -189,58 +289,49 @@ footer {
   </nav>
 </header>
 
-<div class="hero" id="home">
+<section class="hero" id="home">
   <h1>YOOBOYS STUDIO</h1>
   <p>ENTER THE WORLD OF GAMING MODS</p>
   <p>Discover Cars, Graphics, Skins & More.</p>
-  <a href="#games" class="btn">EXPLORE GAMES</a>
-</div>
-
-<section id="games">
-  <h2 class="section-title">🎮 GAME COLLECTION</h2>
-  <div class="games">
-    <div class="game"><span>🚗</span><h3>GTA San Andreas</h3></div>
-    <div class="game"><span>🌴</span><h3>GTA Vice City</h3></div>
-    <div class="game"><span>🏙️</span><h3>GTA III</h3></div>
-    <div class="game"><span>🚘</span><h3>GTA V</h3></div>
-    <div class="game"><span>⛏️</span><h3>Minecraft</h3></div>
-    <div class="game"><span>🎮</span><h3>Other Games</h3></div>
-  </div>
+  <a href="#games" class="explore">EXPLORE GAMES</a>
 </section>
 
-<section id="mods">
-  <h2 class="section-title">🔥 LATEST MODS</h2>
-  <input id="search" placeholder="Search your favorite mods...">
+<section class="section" id="games">
 
-  <div class="mods">
-    <div class="mod">
-      <div class="picture">🏎️</div>
-      <h3>Car Mods</h3>
-      <p>Custom vehicles and car packs.</p>
-      <span class="download">Coming Soon</span>
-    </div>
+<h2>🎮 GAME COLLECTION</h2>
 
-    <div class="mod">
-      <div class="picture">🌆</div>
-      <h3>Graphics Mods</h3>
-      <p>Beautiful environments and textures.</p>
-      <span class="download">Coming Soon</span>
-    </div>
+<input
+  type="search"
+  id="search"
+  class="search-box"
+  placeholder="🔍 Search your favourite game..."
+>
 
-    <div class="mod">
-      <div class="picture">👕</div>
-      <h3>Skin Mods</h3>
-      <p>Custom characters and outfits.</p>
-      <span class="download">Coming Soon</span>
-    </div>
+<div class="filters">
+  <button class="active" data-category="All">All Games</button>
+  <button data-category="Open World">Open World</button>
+  <button data-category="Action">Action</button>
+  <button data-category="Racing">Racing</button>
+  <button data-category="Survival">Survival</button>
+</div>
 
-    <div class="mod">
-      <div class="picture">🗺️</div>
-      <h3>Map Mods</h3>
-      <p>Explore new custom locations.</p>
-      <span class="download">Coming Soon</span>
-    </div>
-  </div>
+<div class="game-grid" id="gameGrid"></div>
+
+<div class="empty" id="empty">
+  No games found. Try another search.
+</div>
+
+</section>
+
+<section class="mods" id="mods">
+  <h2>🔥 LATEST GAMING MODS</h2>
+  <p>
+    Discover new cars, graphics, skins, maps and
+    other gaming modifications.
+  </p>
+  <p>
+    Our downloadable files will be added here soon.
+  </p>
 </section>
 
 <footer>
@@ -251,19 +342,113 @@ footer {
 </footer>
 
 <script>
+
+const games = [
+  {name:"GTA San Andreas",symbol:"🚗",cat:"Open World",color:"linear-gradient(135deg,#632b18,#d16a24)"},
+  {name:"GTA Vice City",symbol:"🌴",cat:"Open World",color:"linear-gradient(135deg,#39176f,#ec5c9d)"},
+  {name:"GTA III",symbol:"🏙️",cat:"Open World",color:"linear-gradient(135deg,#172b52,#3984a8)"},
+  {name:"GTA V",symbol:"🚘",cat:"Open World",color:"linear-gradient(135deg,#164f34,#37a56c)"},
+  {name:"Minecraft",symbol:"⛏️",cat:"Survival",color:"linear-gradient(135deg,#255a35,#77a84b)"},
+  {name:"Resident Evil 4",symbol:"🧟",cat:"Action",color:"linear-gradient(135deg,#30151c,#a63737)"},
+  {name:"Tomb Raider",symbol:"🏹",cat:"Action",color:"linear-gradient(135deg,#42321b,#b58a38)"},
+  {name:"Red Dead Redemption",symbol:"🤠",cat:"Open World",color:"linear-gradient(135deg,#4d1d17,#a64b28)"},
+  {name:"Hitman",symbol:"🎯",cat:"Action",color:"linear-gradient(135deg,#191919,#8b2222)"},
+  {name:"Free Fire",symbol:"🔥",cat:"Action",color:"linear-gradient(135deg,#492020,#d44b28)"},
+  {name:"PUBG Mobile",symbol:"🎖️",cat:"Survival",color:"linear-gradient(135deg,#4a3c21,#a98b38)"},
+  {name:"Max Payne",symbol:"🔫",cat:"Action",color:"linear-gradient(135deg,#20202d,#62627c)"},
+  {name:"Bully",symbol:"🎒",cat:"Action",color:"linear-gradient(135deg,#49361c,#b58d48)"},
+  {name:"Far Cry",symbol:"🌄",cat:"Action",color:"linear-gradient(135deg,#19443c,#4e9b75)"},
+  {name:"Assassin's Creed",symbol:"⚔️",cat:"Action",color:"linear-gradient(135deg,#222b45,#7889b3)"},
+  {name:"Need for Speed",symbol:"🏎️",cat:"Racing",color:"linear-gradient(135deg,#172b58,#387be0)"},
+  {name:"God of War",symbol:"🪓",cat:"Action",color:"linear-gradient(135deg,#411b24,#b44a50)"},
+  {name:"Watch Dogs",symbol:"💻",cat:"Action",color:"linear-gradient(135deg,#182d38,#387b91)"},
+  {name:"Cyberpunk 2077",symbol:"🌆",cat:"Open World",color:"linear-gradient(135deg,#35234c,#e0a52d)"},
+  {name:"Asphalt 9",symbol:"🏁",cat:"Racing",color:"linear-gradient(135deg,#151f52,#5e70d9)"}
+];
+
+const grid = document.getElementById("gameGrid");
 const search = document.getElementById("search");
+const empty = document.getElementById("empty");
 
-search.addEventListener("input", function() {
-  const value = this.value.toLowerCase();
+let activeCategory = "All";
 
-  document.querySelectorAll(".mod").forEach(mod => {
-    mod.style.display =
-      mod.innerText.toLowerCase().includes(value)
-      ? "block" : "none";
+function showGames() {
+
+  const term = search.value.toLowerCase();
+
+  const filtered = games.filter(game => {
+    const matchesName = game.name.toLowerCase().includes(term);
+    const matchesCategory =
+      activeCategory === "All" ||
+      game.cat === activeCategory;
+
+    return matchesName && matchesCategory;
+  });
+
+  grid.innerHTML = "";
+
+  filtered.forEach(game => {
+
+    const card = document.createElement("article");
+    card.className = "game-card";
+
+    const cover = document.createElement("div");
+    cover.className = "cover";
+    cover.style.setProperty("--cover", game.color);
+
+    const symbol = document.createElement("div");
+    symbol.className = "symbol";
+    symbol.textContent = game.symbol;
+
+    const label = document.createElement("small");
+    label.textContent = game.cat.toUpperCase();
+
+    cover.append(symbol, label);
+
+    const info = document.createElement("div");
+    info.className = "game-info";
+
+    const title = document.createElement("h3");
+    title.textContent = game.name;
+
+    const description = document.createElement("p");
+    description.textContent = game.cat + " • Gaming Mods";
+
+    const button = document.createElement("button");
+    button.textContent = "VIEW MODS";
+
+    button.addEventListener("click", () => {
+      alert("Mods for " + game.name +
+      " will be added soon!");
+    });
+
+    info.append(title, description, button);
+    card.append(cover, info);
+    grid.appendChild(card);
+  });
+
+  empty.style.display = filtered.length ? "none" : "block";
+}
+
+search.addEventListener("input", showGames);
+
+document.querySelectorAll(".filters button").forEach(button => {
+  button.addEventListener("click", () => {
+
+    document.querySelectorAll(".filters button")
+      .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+    activeCategory = button.dataset.category;
+
+    showGames();
   });
 });
+
+showGames();
+
 </script>
 
 </body>
   </html>
-  
+                          
